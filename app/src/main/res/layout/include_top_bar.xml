@@ -5,11 +5,11 @@
     android:background="@color/terp_red"
     android:gravity="center"
     android:orientation="horizontal"
-    android:paddingVertical="12dp">
+    android:paddingVertical="8dp">
 
     <ImageView
-        android:layout_width="44dp"
-        android:layout_height="44dp"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
         android:src="@drawable/logo"
         android:contentDescription="@null" />
 
@@ -20,5 +20,6 @@
         android:text="TerpNotes"
         android:textSize="24sp"
         android:textStyle="bold"
-        android:textColor="@color/terp_white" />
+        android:textColor="@color/terp_white"
+        android:fontFamily="@font/app_font" />
 </LinearLayout>

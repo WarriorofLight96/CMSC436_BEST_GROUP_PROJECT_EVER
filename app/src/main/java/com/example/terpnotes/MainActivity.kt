@@ -1,20 +1,27 @@
 package com.example.terpnotes
 
+import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import com.example.terpnotes.controller.UploadActivity
+import com.example.terpnotes.databinding.ActivityMainBinding
+import com.example.terpnotes.view.padForSystemBars
+import com.example.terpnotes.view.setUp
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContentView(R.layout.activity_main)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
+        enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT))
+        val binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        binding.bottomBar.homeButton.isSelected = true
+        binding.topBar.root.padForSystemBars(top = true)
+        binding.bottomBar.setUp(
+            {},  // home: already here
+            { startActivity(Intent(this, UploadActivity::class.java)) }
+        )
     }
 }

@@ -13,7 +13,7 @@ fun View.padForSystemBars(top: Boolean = false, bottom: Boolean = false) {
     val baseBottom = paddingBottom
     ViewCompat.setOnApplyWindowInsetsListener(this) { v, insets ->
         val bars = insets.getInsets(
-            WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime()
+            WindowInsetsCompat.Type.systemBars()
         )
         v.updatePadding(
             top = baseTop + if (top) bars.top else 0,

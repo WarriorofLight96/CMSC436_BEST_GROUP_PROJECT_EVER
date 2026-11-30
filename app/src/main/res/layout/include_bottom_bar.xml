@@ -6,7 +6,7 @@
     android:paddingVertical="12dp">
 
     <LinearLayout
-        android:layout_width="280dp"
+        android:layout_width="200dp"
         android:layout_height="64dp"
         android:layout_gravity="center"
         android:gravity="center"
@@ -14,20 +14,24 @@
 
         <ImageButton
             android:id="@+id/homeButton"
-            android:layout_width="56dp"
-            android:layout_height="56dp"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:scaleType="fitCenter"
+            android:padding="12dp"
             android:src="@drawable/ic_home"
-            app:tint="@color/terp_white"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Home" />
+            android:contentDescription="Home"
+            app:tint="@color/nav_icon_tint" />
 
         <ImageButton
             android:id="@+id/addButton"
-            android:layout_width="56dp"
-            android:layout_height="56dp"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:scaleType="fitCenter"
+            android:padding="12dp"
             android:src="@drawable/ic_add"
-            app:tint="@color/terp_white"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Upload notes" />
+            android:contentDescription="Upload Notes"
+            app:tint="@color/nav_icon_tint" />
     </LinearLayout>
 </FrameLayout>

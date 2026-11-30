@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="terp_red">#C93D47</color>
-    <color name="terp_maroon">#4A0828</color>
-    <color name="terp_white">#F9F1ED</color>
-    <color name="terp_sand">#E6D4D2</color>
-    <color name="terp_light_red">#B99398</color>
-    <color name="terp_yellow">#FDCB5C</color>
+    <color name="terp_red">#c93d46</color>
+    <color name="terp_maroon">#480727</color>
+    <color name="terp_white">#f9f1ec</color>
+    <color name="terp_lower_opacity_white">#50f9f1ec</color>
+    <color name="terp_gray_red">#b99497</color>
+    <color name="terp_lower_opacity_gray_red">#50b99497</color>
+    <color name="terp_yellow">#fdcd65</color>
 </resources>
