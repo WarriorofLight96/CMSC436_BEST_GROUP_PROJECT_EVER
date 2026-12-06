@@ -46,20 +46,6 @@ class ClassPreferences {
         editor.commit()
     }
 
-    fun getUploadCount( ) : Int {
-        return preferences.getInt(PREFERENCE_UPLOAD_COUNT, 0)
-    }
-
-    fun recordSuccessfulUpload( ) {
-        var count : Int = getUploadCount()
-        count++
-
-        var editor : SharedPreferences.Editor = preferences.edit()
-
-        editor.putInt(PREFERENCE_UPLOAD_COUNT, count)
-        editor.commit()
-    }
-
     companion object {
         const val PREFERENCE_CLASSES : String = "SELECTED_CLASSES"
         const val PREFERENCE_UPLOAD_COUNT : String = "UPLOAD_COUNT"
