@@ -13,6 +13,8 @@ import com.example.terpnotes.view.UploadView
 import com.example.terpnotes.view.toast
 import kotlinx.coroutines.launch
 import androidx.activity.result.PickVisualMediaRequest
+import com.example.terpnotes.model.UserSession
+import com.example.terpnotes.model.LocalUserData
 
 class UploadActivity : AppCompatActivity() {
     private lateinit var ui: UploadView
@@ -69,10 +71,16 @@ class UploadActivity : AppCompatActivity() {
             ui.root.toast("Add a title and a file first")
             return
         }
+        val email = UserSession(this).getEmail()
+        if (email.isEmpty()) {
+            ui.root.toast("Please sign in first")
+            return
+        }
         ui.setBusy(true)
         lifecycleScope.launch {
             try {
-                NoteUploader.upload(contentResolver, ui.selectedClass, ui.title, uris)
+                val noteId = NoteUploader.upload(contentResolver, ui.selectedClass, ui.title, uris, email)
+                LocalUserData(this@UploadActivity).recordSuccessfulUpload(email, noteId)
                 ui.root.toast("Note posted")
                 finish()
             } catch (e: Exception) {
