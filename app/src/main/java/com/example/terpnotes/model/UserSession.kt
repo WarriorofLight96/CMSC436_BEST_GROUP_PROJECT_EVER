@@ -16,4 +16,3 @@ class UserSession(context : Context) {
         return preferences.getString("email", "") ?: ""
     }
 }
-

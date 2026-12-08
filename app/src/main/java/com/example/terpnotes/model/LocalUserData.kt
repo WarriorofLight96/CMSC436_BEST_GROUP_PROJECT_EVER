@@ -34,4 +34,22 @@ class LocalUserData(context : Context) {
         editor.putInt("uploads_" + email, count + 1)
         editor.apply()
     }
+
+    fun getRating(email : String, noteId : Int) : Int {
+        if(email.isEmpty()) {
+            return 0
+        }
+
+        return preferences.getInt("rated_" + email + "_" + noteId, 0)
+    }
+
+    fun saveRating(email : String, noteId : Int, stars : Int) {
+        if(email.isEmpty() || noteId <= 0) {
+            return
+        }
+
+        var editor : SharedPreferences.Editor = preferences.edit()
+        editor.putInt("rated_" + email + "_" + noteId, stars)
+        editor.apply()
+    }
 }

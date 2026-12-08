@@ -12,7 +12,6 @@ import androidx.appcompat.app.AlertDialog
 class UploadView(inflater: LayoutInflater, private val classes: List<String>) {
     private val binding = ActivityUploadBinding.inflate(inflater)
     val root: View = binding.root
-
     var onPickImage: () -> Unit = {}
     var onPost: () -> Unit = {}
     var onHome: () -> Unit = {}
