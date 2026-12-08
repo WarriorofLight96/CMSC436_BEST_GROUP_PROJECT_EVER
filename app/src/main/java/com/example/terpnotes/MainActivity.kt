@@ -7,13 +7,14 @@ import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
+import com.example.terpnotes.model.ClassPreferences
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import com.example.terpnotes.controller.ClassNotesActivity
 import com.example.terpnotes.controller.UploadActivity
 import com.example.terpnotes.databinding.ActivityMainBinding
-import com.example.terpnotes.model.ClassPreferences
 import com.example.terpnotes.view.padForSystemBars
 import com.example.terpnotes.view.setUp
 import com.google.android.gms.ads.AdRequest
@@ -35,12 +36,10 @@ class MainActivity : AppCompatActivity() {
         "CMSC436",
         "CMSC451"
     )
-
     private var uploadGoal : Int = 20
 
-    override fun onCreate(savedInstanceState : Bundle?) {
+    override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
         enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT))
 
         binding = ActivityMainBinding.inflate(layoutInflater)
@@ -48,12 +47,13 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         preferences = ClassPreferences(this)
-
         binding.topBar.root.padForSystemBars(top = true)
+
         binding.bottomBar.homeButton.isSelected = true
-        binding.bottomBar.setUp({ }, { openUploadPage() })
+        binding.bottomBar.setUp({}, { openUploadPage() })
 
         loadTestBanner()
+
     }
 
     fun openUploadPage( ) {
@@ -93,8 +93,8 @@ class MainActivity : AppCompatActivity() {
             var rowParams : LinearLayout.LayoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
 
             rowParams.bottomMargin = resources.getDimensionPixelSize(
-                    R.dimen.class_card_spacing
-                )
+                R.dimen.class_card_spacing
+            )
 
             addClassTile( row, classes[index] )
 
@@ -104,8 +104,8 @@ class MainActivity : AppCompatActivity() {
                 // Empty space keeps the first tile half width
                 var empty : View = View( this )
                 var emptyParams : LinearLayout.LayoutParams = LinearLayout.LayoutParams(0, resources.getDimensionPixelSize(
-                            R.dimen.class_card_height
-                        ),1f)
+                    R.dimen.class_card_height
+                ),1f)
                 emptyParams.setMargins( 6, 0, 6, 0 )
                 row.addView( empty, emptyParams)
             }
@@ -187,7 +187,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun openClass( code : String ) {
-        Toast.makeText(this, code + " notes screen will be connected later", Toast.LENGTH_SHORT).show()
+        startActivity(
+            Intent(this, ClassNotesActivity::class.java)
+                .putExtra(ClassNotesActivity.EXTRA_CLASS_CODE, code)
+        )
     }
 
     fun loadTestBanner( ) {
@@ -230,5 +233,9 @@ class MainActivity : AppCompatActivity() {
             adView.destroy()
         }
         super.onDestroy()
+    }
+
+    companion object {
+        private var openedTestScreen = false   // TEMPORARY
     }
 }

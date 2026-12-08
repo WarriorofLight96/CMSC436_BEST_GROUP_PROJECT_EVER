@@ -37,6 +37,7 @@ object NoteUploader {
         val fields = mapOf(
             "class_code" to classCode,
             "title" to title,
+            // Use the signed-in user's email once login is ready
             "author_email" to email
         )
         post(fields, files)

@@ -2,6 +2,7 @@
 <resources>
     <color name="terp_red">#c93d46</color>
     <color name="terp_maroon">#480727</color>
+    <color name="terp_bottom_bar">#39051f</color>
     <color name="terp_white">#f9f1ec</color>
     <color name="terp_lower_opacity_white">#50f9f1ec</color>
     <color name="terp_gray_red">#b99497</color>
