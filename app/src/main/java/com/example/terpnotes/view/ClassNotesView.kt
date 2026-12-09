@@ -9,7 +9,7 @@ import com.example.terpnotes.databinding.ActivityClassNotesBinding
 import com.example.terpnotes.model.ServerNote
 import kotlinx.coroutines.CoroutineScope
 
-class ClassNotesView(inflater: LayoutInflater, classCode: String,
+class ClassNotesView(inflater : LayoutInflater, classCode: String,
                      scope : CoroutineScope,
                      loadPreview: suspend (String) -> Bitmap) {
     private val binding = ActivityClassNotesBinding.inflate(inflater)
@@ -31,7 +31,7 @@ class ClassNotesView(inflater: LayoutInflater, classCode: String,
         )
     }
 
-    fun showNotes(notes: ArrayList<ServerNote>) {
+    fun showNotes(notes : ArrayList<ServerNote>) {
         adapter.submit(notes)
         binding.message.text = "No notes yet"
         binding.message.visibility = if (notes.isEmpty()) View.VISIBLE else View.GONE

@@ -20,7 +20,7 @@ class ClassNotesActivity : AppCompatActivity() {
     private lateinit var ui: ClassNotesView
     private var classCode = ""
 
-    override fun onCreate(savedInstanceState: Bundle?) {
+    override fun onCreate(savedInstanceState : Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT))
 
@@ -68,9 +68,9 @@ class ClassNotesActivity : AppCompatActivity() {
                     Log.w("ClassNotes", "id=${note.id} title=${note.title} author=${note.authorEmail} " +
                             "rating=${note.averageRating} (${note.ratingCount}) files=${note.fileUrls}")
                 }
-            } catch (e: CancellationException) {
+            } catch (e : CancellationException) {
                 throw e
-            } catch (e: Exception) {
+            } catch (e : Exception) {
                 Log.e("ClassNotes", "Invalid class", e)
             }
         }
