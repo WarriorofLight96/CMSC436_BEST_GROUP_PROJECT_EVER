@@ -35,7 +35,7 @@ class UploadActivity : AppCompatActivity() {
         }
     }
 
-    override fun onCreate(savedInstanceState: Bundle?) {
+    override fun onCreate(savedInstanceState : Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT))
         ui = UploadView(layoutInflater, listOf("CMSC424", "CMSC436", "CMSC451"))

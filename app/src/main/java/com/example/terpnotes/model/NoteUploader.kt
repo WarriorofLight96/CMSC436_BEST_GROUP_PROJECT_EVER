@@ -24,7 +24,7 @@ object NoteUploader {
         title: String,
         uris: List<Uri>,
         email: String
-    ): Int = withContext(Dispatchers.IO) {
+    ) : Int = withContext(Dispatchers.IO) {
         if (uris.size > MAX_FILES) throw IOException("Choose $MAX_FILES files or fewer")
 
         var total = 0
@@ -37,7 +37,6 @@ object NoteUploader {
         val fields = mapOf(
             "class_code" to classCode,
             "title" to title,
-            // Use the signed-in user's email once login is ready
             "author_email" to email
         )
         post(fields, files)

@@ -10,6 +10,7 @@ import androidx.lifecycle.lifecycleScope
 import com.example.terpnotes.model.LocalUserData
 import com.example.terpnotes.model.NoteApi
 import com.example.terpnotes.model.NoteFiles
+import com.example.terpnotes.model.NotePage
 import com.example.terpnotes.model.UserSession
 import com.example.terpnotes.view.NoteViewerView
 import com.example.terpnotes.view.toast
@@ -19,11 +20,11 @@ import kotlinx.coroutines.withContext
 import kotlin.coroutines.cancellation.CancellationException
 
 class NoteViewActivity : AppCompatActivity() {
-    private lateinit var ui: NoteViewerView
+    private lateinit var ui : NoteViewerView
     private var noteId = 0
     private var savedRating = 0
 
-    override fun onCreate(savedInstanceState: Bundle?) {
+    override fun onCreate(savedInstanceState : Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT))
 
@@ -31,22 +32,30 @@ class NoteViewActivity : AppCompatActivity() {
         val fileUrls = intent.getStringArrayListExtra(EXTRA_FILE_URLS) ?: arrayListOf()
         noteId = intent.getIntExtra(EXTRA_NOTE_ID, 0)
 
-        ui = NoteViewerView(layoutInflater, title)
-        setContentView(ui.root)
+        val width = resources.displayMetrics.widthPixels
 
+        ui = NoteViewerView(layoutInflater, title, lifecycleScope) { url, index ->
+            NoteFiles.loadPage(applicationContext, url, index, width)
+        }
+        setContentView(ui.root)
         ui.onBack = { finish() }
         ui.onRate = { stars -> saveRating(stars) }
-
         val email = UserSession(this).getEmail()
         savedRating = LocalUserData(this).getRating(email, noteId)
         if (savedRating > 0) {
             ui.showRating(savedRating)
         }
-        loadImage(fileUrls.firstOrNull())
+        loadPages(fileUrls)
     }
 
-    private fun saveRating(stars: Int) {
+    private fun saveRating(stars : Int) {
         val email = UserSession(this).getEmail()
+        if (email.isEmpty()) {
+            ui.root.toast("Please sign in first")
+            ui.showRating(savedRating)
+            return
+        }
+
         lifecycleScope.launch {
             try {
                 withContext(NonCancellable) {
@@ -54,28 +63,27 @@ class NoteViewActivity : AppCompatActivity() {
                     LocalUserData(applicationContext).saveRating(email, noteId, stars)
                 }
                 savedRating = stars
-            } catch (e: CancellationException) {
+            } catch (e : CancellationException) {
                 throw e
-            } catch (e: Exception) {
+            } catch (e : Exception) {
                 Log.e("NoteView", "Could not save rating", e)
+                ui.root.toast("Could not save your rating")
                 ui.showRating(savedRating)
             }
         }
     }
 
-    private fun loadImage(url: String?) {
-        if (url == null) {
-            return
-        }
-        val width = resources.displayMetrics.widthPixels
-
+    private fun loadPages(urls : List<String>) {
         lifecycleScope.launch {
-            try {
-                ui.showImage(NoteFiles.loadPreview(applicationContext, url, width))
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                Log.e("NoteView", "Could not load $url", e)
+            for (url in urls) {
+                try {
+                    val count = NoteFiles.pageCount(applicationContext, url)
+                    ui.addPages(List(count) { index -> NotePage(url, index) })
+                } catch (e : CancellationException) {
+                    throw e
+                } catch (e : Exception) {
+                    Log.e("NoteView", "Could not open $url", e)
+                }
             }
         }
     }
